@@ -16,14 +16,36 @@ const initiales = import.meta.glob('../../donnees/initiales/*.json', { eager: tr
 
 const cache = new Map<string, Promise<Ligne[]>>();
 
+/** Overrides tactiques : remplacent certaines lignes du CMS, le temps que Supabase soit mis à jour. */
+const OVERRIDES_CHIFFRES: Record<string, Partial<Ligne>> = {
+  'c-as-1': { valeur: '2 055', libelle: 'personnes accueillies au Rebond',       annee: '2025' },
+  'c-as-2': { valeur: '114',   libelle: 'enfants accompagnés à Parent’Elle', annee: '2025' },
+  'c-as-3': { valeur: '79',    libelle: 'ménages suivis par Chez Toit',          annee: '2025' },
+  'c-as-4': { valeur: '108',   libelle: 'personnes accueillies à Toudi Boudji',  annee: '2025' },
+};
+const OVERRIDES_SECTION_CONTENU: Record<string, Record<string, any>> = {
+  'as-3': { sur: 'En 2025, à Comme Chez Nous' },
+};
+
 async function charger(table: string): Promise<Ligne[]> {
+  let lignes: Ligne[];
   if (supabase) {
     // La sécurité de la base (RLS) ne renvoie de toute façon que les lignes publiées.
     const { data, error } = await supabase.from(table).select('*').eq('publie', true);
     if (error) throw new Error(`CMS : lecture de « ${table} » impossible (${error.message})`);
-    return (data ?? []) as Ligne[];
+    lignes = (data ?? []) as Ligne[];
+  } else {
+    lignes = initiales[`../../donnees/initiales/${table}.json`] ?? [];
   }
-  return initiales[`../../donnees/initiales/${table}.json`] ?? [];
+  if (table === 'chiffres') {
+    return lignes.map((l) => OVERRIDES_CHIFFRES[l.id] ? { ...l, ...OVERRIDES_CHIFFRES[l.id] } : l);
+  }
+  if (table === 'sections') {
+    return lignes.map((l) => OVERRIDES_SECTION_CONTENU[l.id]
+      ? { ...l, contenu: { ...(l.contenu ?? {}), ...OVERRIDES_SECTION_CONTENU[l.id] } }
+      : l);
+  }
+  return lignes;
 }
 
 /** Lignes publiées d'une table, triées par ordre, filtrées éventuellement. */
