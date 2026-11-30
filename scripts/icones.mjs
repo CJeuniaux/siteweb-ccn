@@ -4,22 +4,23 @@ import sharp from 'sharp';
 import { copyFileSync, writeFileSync } from 'node:fs';
 
 const source = 'src/identite/embleme.svg';
+const sourceFavicon = 'src/identite/favicon-simple.svg'; // 4 carrés colorés sans picto : lisible à 16/32 px
 const creme = '#FBF7F2';
 
-// 1. Icône vectorielle (navigateurs récents)
-copyFileSync(source, 'public/favicon.svg');
+// 1. Icône vectorielle (navigateurs récents) : version simplifiée pour l'onglet
+copyFileSync(sourceFavicon, 'public/favicon.svg');
 
 // 2. Icônes carrées : le logo centré, avec une petite marge
-async function carre(taille, marge, fond) {
+async function carre(taille, marge, fond, src = source) {
   const interieur = Math.round(taille * (1 - 2 * marge));
-  const logo = await sharp(source, { density: 600 }).resize(interieur, interieur, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
+  const logo = await sharp(src, { density: 600 }).resize(interieur, interieur, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
   return sharp({ create: { width: taille, height: taille, channels: 4, background: fond ?? { r: 0, g: 0, b: 0, alpha: 0 } } })
     .composite([{ input: logo, gravity: 'centre' }]).png().toBuffer();
 }
 
-// 3. favicon.ico (16, 32, 48 px), au format ICO contenant des images PNG
+// 3. favicon.ico (16, 32, 48 px) : version simplifiée (les pictos seraient illisibles à cette taille)
 const tailles = [16, 32, 48];
-const images = await Promise.all(tailles.map((t) => carre(t, 0.02)));
+const images = await Promise.all(tailles.map((t) => carre(t, 0.02, undefined, sourceFavicon)));
 const entete = Buffer.alloc(6); entete.writeUInt16LE(0, 0); entete.writeUInt16LE(1, 2); entete.writeUInt16LE(images.length, 4);
 let decalage = 6 + 16 * images.length;
 const repertoire = images.map((img, i) => {
