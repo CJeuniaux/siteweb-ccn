@@ -1,0 +1,81 @@
+---
+// L'année 2025 en chiffres — page de revue (verrou doux sur /accueil).
+// Source : rapport d'activités 2025 présenté à l'AG 2026.
+// Les valeurs sont gérées dans src/data/chiffres-2025.json ; filtre `statut !== "exclu"`
+// pendant la revue de Sophie. Après validation, basculer le filtre sur `statut === "public"`.
+import Base from '../layouts/Base.astro';
+import chiffres from '../data/chiffres-2025.json';
+
+type Chiffre = { id: string; service: string; valeur: string; libelle: string; statut: 'public' | 'a_valider' | 'exclu'; source: string };
+
+const SERVICES: { slug: string; nom: string; theme: string; intro: string }[] = [
+  { slug: 'le-rebond',    nom: 'Le Rebond',             theme: 'rouge', intro: "Accueil de jour, soins, travail de rue." },
+  { slug: 'parent-elle',  nom: "Parent'Elle",           theme: 'mauve', intro: "Accompagnement des parents et de leurs enfants." },
+  { slug: 'chez-toit',    nom: 'Chez Toit',             theme: 'bleu',  intro: "Accompagnement au logement et à domicile." },
+  { slug: 'toudi-boudji', nom: 'Toudi Boudji',          theme: 'vert',  intro: "Service d'insertion sociale par le collectif." },
+  { slug: 'sante',        nom: 'Promotion de la santé', theme: 'jaune', intro: "Ateliers, groupes d'échange, participation." },
+];
+
+// Pendant la revue : tout sauf les « exclu ». Pour la mise en ligne grand public, remplacer par :
+// const visibles = (chiffres as Chiffre[]).filter((c) => c.statut === 'public');
+const visibles = (chiffres as Chiffre[]).filter((c) => c.statut !== 'exclu');
+
+function du(service: string) { return visibles.filter((c) => c.service === service); }
+---
+<Base titre="L'année 2025 en chiffres" description="Chiffres clés 2025 de Comme Chez Nous — en revue" theme="encre">
+  <section class="bloc">
+    <div class="wrap">
+      <span class="sur">Rapport d'activités 2025</span>
+      <h1 class="h2">L'année 2025 en chiffres</h1>
+      <p class="intro">Les chiffres ci-dessous proviennent du rapport présenté à l'AG 2026. Cette page est une version de revue : Sophie choisira avec Charlotte ceux qui seront publiés en ligne.</p>
+      <p class="legende-revue"><span class="pastille-av"></span> Chiffre marqué « à valider » — en attente du feu vert de Sophie.</p>
+    </div>
+  </section>
+
+  {SERVICES.map((s) => {
+    const liste = du(s.slug);
+    return (
+      <section class={`bloc serre carte-service t-${s.theme}`}>
+        <div class="wrap">
+          <span class="sur">{s.nom}</span>
+          <p class="intro">{s.intro}</p>
+          {liste.length === 0 ? (
+            <p class="vide">Aucun chiffre proposé pour ce service dans le rapport 2025.</p>
+          ) : (
+            <div class="chiffres axe">
+              {liste.map((k) => {
+                const v = String(k.valeur ?? '').replace(/ /g, ' ');
+                const classeB = v.length > 7 ? 'long' : undefined;
+                return (
+                  <div class={`chiffre${k.statut === 'a_valider' ? ' av' : ''}`}>
+                    {v && <b class={classeB}>{v}</b>}
+                    <span>
+                      {k.libelle}
+                      {k.statut === 'a_valider' && <em class="badge-av" title="À valider par Sophie">à valider</em>}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </section>
+    );
+  })}
+
+  <section class="bloc serre">
+    <div class="wrap">
+      <p class="note">Source : Rapport d'activités 2025 — AG 2026. Ne pas diffuser avant validation.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legende-revue{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14.5px;color:rgba(11,32,63,.78)}
+  .pastille-av{display:inline-block;width:10px;height:10px;border-radius:999px;background:#D4705C;box-shadow:0 0 0 3px rgba(212,112,92,.18)}
+  .badge-av{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:rgba(212,112,92,.14);color:#B14A36;font-style:normal;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;vertical-align:middle}
+  .chiffre.av b{color:#B14A36}
+  .vide{color:rgba(11,32,63,.6);font-style:italic;margin:10px 0 0}
+  .note{color:rgba(11,32,63,.6);font-size:14px;border-top:1px solid var(--filet);padding-top:16px;margin:0}
+  .carte-service{padding-top:36px;padding-bottom:36px}
+</style>

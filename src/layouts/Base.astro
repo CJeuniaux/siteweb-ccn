@@ -30,8 +30,63 @@ const r = await reglages();
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#0B203F" />
+  <style>
+    /* Verrou de revue : cache le site tant que le code n'est pas entré (uniquement sur /accueil). */
+    html.verrouille body > :not(#verrou){visibility:hidden}
+    html.verrouille #verrou{position:fixed;inset:0;background:#FBF7F2;display:flex;align-items:center;justify-content:center;padding:24px;z-index:9999;visibility:visible}
+    html:not(.verrouille) #verrou{display:none}
+    #verrou .carte{max-width:420px;width:100%;background:#fff;border:1px solid rgba(11,32,63,.16);border-radius:16px;padding:32px 28px;text-align:center}
+    #verrou h2{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:24px;margin:0 0 10px;color:#0B203F}
+    #verrou p{margin:0 0 18px;color:rgba(11,32,63,.78);font-size:15px;line-height:1.5}
+    #verrou form{display:flex;gap:8px}
+    #verrou input{flex:1;padding:12px 14px;border:1px solid rgba(11,32,63,.3);border-radius:10px;font:inherit;font-size:16px;color:#0B203F;background:#FBF7F2}
+    #verrou button{padding:12px 18px;border:0;border-radius:10px;background:#0B203F;color:#fff;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+    #verrou .err{color:#D4705C;margin-top:12px;font-size:14px;min-height:1.2em}
+  </style>
+  <script is:inline>
+    // Verrou de revue : tant que Sophie n'a pas entré le code sur /accueil, le site reste masqué.
+    // Soft lock (navigateur) ; combiné au noindex il protège une revue privée.
+    (function(){
+      try {
+        var p = location.pathname.replace(/\/$/, '');
+        if ((p === '/accueil' || p === '/accueil/') && sessionStorage.getItem('ccn-revue') !== 'ok') {
+          document.documentElement.classList.add('verrouille');
+        }
+      } catch(e) {}
+    })();
+  </script>
 </head>
 <body class={`t-${theme}`}>
+  <div id="verrou" hidden>
+    <div class="carte">
+      <h2>Site en revue</h2>
+      <p>Ce site est en relecture. Entrez le code transmis par Charlotte pour y accéder.</p>
+      <form id="verrou-form" autocomplete="off">
+        <input type="password" id="verrou-code" aria-label="Code d'accès" placeholder="Code" autofocus />
+        <button type="submit">Entrer</button>
+      </form>
+      <div class="err" id="verrou-err" aria-live="polite"></div>
+    </div>
+  </div>
+  <script is:inline>
+    // Vérification du code à la soumission. Comparaison simple (verrou doux, pas un vrai secret).
+    (function(){
+      var f = document.getElementById('verrou-form');
+      if (!f) return;
+      var CODE = 'ccn2025';
+      f.addEventListener('submit', function(e){
+        e.preventDefault();
+        var v = (document.getElementById('verrou-code').value || '').trim().toLowerCase();
+        if (v === CODE) {
+          try { sessionStorage.setItem('ccn-revue', 'ok'); } catch(e) {}
+          document.documentElement.classList.remove('verrouille');
+          document.getElementById('verrou').hidden = true;
+        } else {
+          document.getElementById('verrou-err').textContent = 'Code incorrect.';
+        }
+      });
+    })();
+  </script>
   <!-- Filtres « CCN » des photos (noir et blanc + grain d'impression ; liseré blanc irrégulier pour les détourées).
        Le passage en noir et blanc et le contraste sont faits en CSS (commun.css, .photo-image). -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
