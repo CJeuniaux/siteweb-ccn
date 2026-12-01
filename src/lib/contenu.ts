@@ -46,17 +46,17 @@ async function charger(table: string): Promise<Ligne[]> {
     lignes = initiales[`../../donnees/initiales/${table}.json`] ?? [];
   }
   if (table === 'chiffres') {
-    return lignes.map((l) => OVERRIDES_CHIFFRES[l.id] ? { ...l, ...OVERRIDES_CHIFFRES[l.id] } : l);
+    lignes = lignes.map((l) => OVERRIDES_CHIFFRES[l.id] ? { ...l, ...OVERRIDES_CHIFFRES[l.id] } : l);
   }
   if (table === 'sections') {
-    return lignes.map((l) => OVERRIDES_SECTION_CONTENU[l.id]
+    lignes = lignes.map((l) => OVERRIDES_SECTION_CONTENU[l.id]
       ? { ...l, contenu: { ...(l.contenu ?? {}), ...OVERRIDES_SECTION_CONTENU[l.id] } }
       : l);
   }
   if (ADDITIONS[table]) {
     const existants = new Set(lignes.map((l) => l.id));
     const ajouts = ADDITIONS[table].filter((l) => !existants.has(l.id));
-    return [...lignes, ...ajouts];
+    lignes = [...lignes, ...ajouts];
   }
   return lignes;
 }
