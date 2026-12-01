@@ -14,6 +14,12 @@ const supabase = url && cle ? createClient(url, cle) : null;
 
 const initiales = import.meta.glob('../../donnees/initiales/*.json', { eager: true, import: 'default' }) as Record<string, Ligne[]>;
 
+// Articles additionnels tirés du rapport d'activité 2024 (en attendant leur import dans Supabase).
+import articlesRapport2024 from '../data/articles-rapport-2024.json';
+const ADDITIONS: Record<string, Ligne[]> = {
+  articles: articlesRapport2024 as Ligne[],
+};
+
 const cache = new Map<string, Promise<Ligne[]>>();
 
 /** Overrides tactiques : remplacent certaines lignes du CMS, le temps que Supabase soit mis à jour. */
@@ -44,6 +50,11 @@ async function charger(table: string): Promise<Ligne[]> {
     return lignes.map((l) => OVERRIDES_SECTION_CONTENU[l.id]
       ? { ...l, contenu: { ...(l.contenu ?? {}), ...OVERRIDES_SECTION_CONTENU[l.id] } }
       : l);
+  }
+  if (ADDITIONS[table]) {
+    const existants = new Set(lignes.map((l) => l.id));
+    const ajouts = ADDITIONS[table].filter((l) => !existants.has(l.id));
+    return [...lignes, ...ajouts];
   }
   return lignes;
 }
