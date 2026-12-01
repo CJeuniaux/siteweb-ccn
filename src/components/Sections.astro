@@ -378,7 +378,9 @@ const coord = (l: any): { valeur: string; lien: string } => {
 
     case 'liste_articles': {
       const presentes = [...new Set(articles.map((a) => a.categorie))];
-      const categories = [...(c.categories ?? []), ...presentes.filter((x) => !(c.categories ?? []).includes(x))];
+      // On masque les catégories sans article, sauf « Ressources » qui reste affichée en grisé.
+      const categories = [...(c.categories ?? []), ...presentes.filter((x) => !(c.categories ?? []).includes(x))]
+        .filter((cat) => presentes.includes(cat) || cat === 'Ressources');
       return (
         <section class="bloc serre liste-articles"><div class="wrap">
           {articles.length > 1 && (

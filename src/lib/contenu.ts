@@ -26,13 +26,35 @@ const cache = new Map<string, Promise<Ligne[]>>();
 
 /** Overrides tactiques : remplacent certaines lignes du CMS, le temps que Supabase soit mis à jour. */
 const OVERRIDES_CHIFFRES: Record<string, Partial<Ligne>> = {
+  // /association : 4 headlines par service en 2025
   'c-as-1': { valeur: '2 055', libelle: 'personnes accueillies au Rebond',       annee: '2025' },
   'c-as-2': { valeur: '114',   libelle: 'enfants accompagnés à Parent’Elle', annee: '2025' },
   'c-as-3': { valeur: '79',    libelle: 'ménages suivis par Chez Toit',          annee: '2025' },
   'c-as-4': { valeur: '108',   libelle: 'personnes accueillies à Toudi Boudji',  annee: '2025' },
+  // Le Rebond en chiffres — 2024-2025 (mix année selon dispo)
+  'c-rb-1': { valeur: '2 055',       libelle: 'personnes accueillies (dont 336 femmes, 16,35 %)', annee: '2025' },
+  'c-rb-2': { valeur: '3 158',       libelle: 'démarches santé réalisées (principalement par l’infirmière)', annee: '2024' },
+  'c-rb-3': { valeur: '129',         libelle: 'personnes rencontrées en travail social de rue (24 matinées)', annee: '2024' },
+  'c-rb-4': { valeur: '100 → 2 055', libelle: 'personnes différentes accueillies, de 2000 à 2025', annee: '2000–2025' },
+  // Chez Toit en chiffres — 2025
+  'c-ct-1': { valeur: '79',  libelle: 'ménages accompagnés en logement (hors suivis LHU)', annee: '2025' },
+  'c-ct-2': { valeur: '69',  libelle: 'personnes aidées ponctuellement, hors permanence',  annee: '2025' },
+  'c-ct-3': { valeur: '2',   libelle: 'tiny houses livrées fin 2025 — logements de transition dès 2026', annee: '2025' },
+  // Parent'Elle en chiffres — 2025
+  'c-pe-1': { valeur: '114',   libelle: 'enfants accompagnés (57 filles, 57 garçons)',       annee: '2025' },
+  'c-pe-2': { valeur: '156 + 21', libelle: 'femmes et hommes accompagnés',                    annee: '2025' },
+  'c-pe-3': { valeur: '131',   libelle: 'accompagnements de soutien familial (à domicile ou au service)', annee: '2025' },
+  'c-pe-4': { valeur: '38',    libelle: 'ateliers parents-enfants',                           annee: '2025' },
+  'c-pe-5': { valeur: '274',   libelle: 'douches prises au service',                          annee: '2025' },
+  // Toudi Boudji en chiffres — 2025
+  'c-tb-1': { valeur: '108',    libelle: 'personnes différentes accueillies', annee: '2025' },
 };
 const OVERRIDES_SECTION_CONTENU: Record<string, Record<string, any>> = {
   'as-3': { sur: 'En 2025, à Comme Chez Nous' },
+  'rb-3': { titre: 'Le Rebond en chiffres (2024-2025)' },
+  'ct-5': { titre: 'Chez Toit en chiffres (2025)' },
+  'pe-5': { titre: 'Parent’Elle en chiffres (2025)' },
+  'tb-6': { titre: 'Toudi Boudji en chiffres (2025)' },
 };
 
 async function charger(table: string): Promise<Ligne[]> {
