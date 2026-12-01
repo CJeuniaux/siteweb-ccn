@@ -38,7 +38,16 @@ const soutiens = Astro.url.pathname.startsWith('/partenaires') ? [] : await lire
       {pratique.map((m) => <li><a href={m.lien}>{m.libelle}</a></li>)}
     </ul></div>
   </div>
-  {r.phrase_fin && <div class="bas"><p>{r.phrase_fin}</p></div>}
+  <div class="bas">
+    <nav class="legal" aria-label="Pages légales">
+      <a href="/mentions-legales">Mentions légales</a>
+      <span aria-hidden="true">·</span>
+      <a href="/politique-confidentialite">Politique de confidentialité</a>
+      <span aria-hidden="true">·</span>
+      <a href="/politique-cookies">Politique cookies</a>
+    </nav>
+    {r.phrase_fin && <p>{r.phrase_fin}</p>}
+  </div>
 </div></footer>
 {r.credit_lien && <div class="realise-par-zone"><a class="realise-par" href={r.credit_lien} target="_blank" rel="noopener" aria-label={`${r.credit_libelle} (ouvre nomadimpact.org dans un nouvel onglet)`}>
   {r.credit_logo && <Media ref={r.credit_logo} alt="" width="32" height="32" />}

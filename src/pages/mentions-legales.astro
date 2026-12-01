@@ -1,0 +1,80 @@
+---
+// Mentions légales. Texte conforme au droit belge, rédigé pour le site de l'ASBL Comme Chez Nous.
+import Base from '../layouts/Base.astro';
+---
+<Base titre="Mentions légales" description="Mentions légales du site de l'ASBL Comme Chez Nous (Charleroi) : éditeur, hébergement, propriété intellectuelle, droit applicable." theme="encre">
+  <section class="bloc"><div class="wrap texte-legal">
+    <span class="sur">Informations légales</span>
+    <h1 class="h2">Mentions légales</h1>
+
+    <h2>Éditeur du site</h2>
+    <p>
+      <strong>ASBL Comme Chez Nous</strong><br />
+      Association sans but lucratif de droit belge<br />
+      Siège social : Rue de Charleville 36c, 6000 Charleroi, Belgique<br />
+      Numéro d'entreprise (BCE) : 0456.562.469 — TVA : BE 0456.562.469<br />
+      RPM Hainaut, division Charleroi<br />
+      Téléphone : <a href="tel:+3271302369">071 30 23 69</a> — Courriel : <a href="mailto:contact@asblcommecheznous.be">contact@asblcommecheznous.be</a>
+    </p>
+    <p>
+      <strong>Responsable de la publication et éditeur responsable :</strong> Sophie Crapez, directrice.
+    </p>
+
+    <h2>Hébergement</h2>
+    <p>
+      Le site est hébergé par <strong>Vercel Inc.</strong>, 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis — <a href="https://vercel.com" rel="noopener" target="_blank">vercel.com</a>. Les fichiers peuvent transiter par des centres de données situés dans l'Union européenne et aux États-Unis.
+    </p>
+
+    <h2>Nom de domaine</h2>
+    <p>
+      Le nom de domaine <em>asblcommecheznous.be</em> est géré via <strong>Infomaniak Network SA</strong>, Rue Eugène-Marziano 25, 1227 Les Acacias (Genève), Suisse — <a href="https://www.infomaniak.com" rel="noopener" target="_blank">infomaniak.com</a>.
+    </p>
+
+    <h2>Conception et développement</h2>
+    <p>
+      Conception, développement et accompagnement par <strong>Nomad Impact ASBL</strong>, Avenue Cardinal Mercier 50, 5000 Namur, Belgique — BCE 1033.998.026 — <a href="https://nomadimpact.org" rel="noopener" target="_blank">nomadimpact.org</a>.
+    </p>
+
+    <h2>Propriété intellectuelle</h2>
+    <p>
+      L'ensemble des contenus présents sur ce site (textes, photographies de l'association, illustrations, logos, graphismes, structure, code) est la propriété de l'ASBL Comme Chez Nous ou fait l'objet d'une autorisation d'usage. Toute reproduction, représentation, adaptation ou rediffusion, totale ou partielle, par quelque procédé que ce soit, nécessite l'autorisation préalable écrite de l'ASBL, sauf exceptions prévues par la loi (courte citation, usage privé).
+    </p>
+    <p>
+      Les logos et les marques des partenaires, fondations et pouvoirs publics figurant sur le site restent la propriété de leurs détenteurs respectifs.
+    </p>
+
+    <h2>Liens externes</h2>
+    <p>
+      Le site peut contenir des liens vers d'autres sites. L'ASBL Comme Chez Nous n'exerce aucun contrôle sur ces sites et décline toute responsabilité quant à leur contenu, leur disponibilité ou leurs pratiques en matière de données personnelles.
+    </p>
+
+    <h2>Limitation de responsabilité</h2>
+    <p>
+      Les informations publiées sur ce site sont fournies à titre informatif. Malgré le soin apporté à leur rédaction, elles peuvent contenir des inexactitudes ou des erreurs. L'ASBL se réserve le droit de modifier le contenu du site à tout moment, sans préavis.
+    </p>
+    <p>
+      L'ASBL ne pourra être tenue responsable des dommages directs ou indirects résultant de l'utilisation du site, d'une impossibilité d'y accéder ou de la présence éventuelle d'un virus.
+    </p>
+
+    <h2>Droit applicable</h2>
+    <p>
+      Le présent site est soumis au droit belge. Tout litige relatif à son utilisation relève de la compétence exclusive des tribunaux de l'arrondissement judiciaire du Hainaut, division Charleroi, sans préjudice des règles impératives de protection des consommateurs.
+    </p>
+
+    <p class="legal-date">Dernière mise à jour : décembre 2026.</p>
+  </div></section>
+</Base>
+
+<style>
+  .texte-legal{max-width:760px}
+  .texte-legal h2{font-family:var(--font-titre);font-weight:600;font-size:24px;line-height:1.2;margin:38px 0 10px;font-variation-settings:var(--reglage-titre)}
+  .texte-legal h3{font-family:var(--font-titre);font-weight:600;font-size:18px;margin:24px 0 8px}
+  .texte-legal p{margin:0 0 12px;line-height:1.65}
+  .texte-legal a{text-decoration:underline;text-underline-offset:3px}
+  .texte-legal ul{margin:0 0 16px;padding-left:22px}
+  .texte-legal ul li{margin:4px 0;line-height:1.55}
+  .texte-legal table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+  .texte-legal th,.texte-legal td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--filet);vertical-align:top}
+  .texte-legal th{font-weight:600;background:rgba(11,32,63,.04)}
+  .legal-date{margin-top:36px;color:rgba(11,32,63,.6);font-size:14px;font-style:italic}
+</style>

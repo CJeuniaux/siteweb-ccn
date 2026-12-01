@@ -1,0 +1,97 @@
+---
+// Politique cookies. Reflète l'audit réel du site (décembre 2026) : pas de cookies,
+// pas d'analytics, un sessionStorage temporaire (verrou de relecture), et deux appels
+// externes documentés (OpenStreetMap sur /aide, et Google Fonts sur la page d'attente).
+import Base from '../layouts/Base.astro';
+---
+<Base titre="Politique cookies" description="Politique cookies du site de l'ASBL Comme Chez Nous : ce que le site enregistre dans votre navigateur et ce qu'il envoie à des tiers." theme="encre">
+  <section class="bloc"><div class="wrap texte-legal">
+    <span class="sur">Transparence</span>
+    <h1 class="h2">Politique cookies</h1>
+
+    <p>
+      Ce site n'utilise <strong>aucun cookie publicitaire</strong>, <strong>aucun outil de mesure d'audience</strong> (ni Google Analytics, ni Vercel Analytics, ni autre) et <strong>aucun traceur de réseaux sociaux</strong>. Aucune bannière de consentement n'est donc affichée : il n'y a tout simplement rien à accepter.
+    </p>
+    <p>
+      Pour que le site fonctionne, il enregistre dans votre navigateur un seul élément technique, et il appelle quelques ressources extérieures listées ci-dessous.
+    </p>
+
+    <h2>Ce que le site enregistre dans votre navigateur</h2>
+    <table>
+      <thead>
+        <tr><th>Nom</th><th>Type</th><th>Finalité</th><th>Durée</th><th>Catégorie</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>ccn-revue</code></td>
+          <td>sessionStorage</td>
+          <td>Mémoriser, pendant la phase de relecture privée, que vous avez saisi le code d'accès (permet de ne pas le redemander à chaque page).</td>
+          <td>Effacé automatiquement à la fermeture de l'onglet.</td>
+          <td>Strictement nécessaire</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Cet élément sera retiré lors de la mise en ligne publique du site. Il n'identifie pas l'utilisateur et n'est transmis à personne.
+    </p>
+
+    <h2>Ressources appelées à des serveurs tiers</h2>
+    <table>
+      <thead>
+        <tr><th>Service</th><th>Fournisseur</th><th>Finalité</th><th>Donnée envoyée</th><th>Base légale</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Tuiles de carte (page <em>Aide à proximité</em>)</td>
+          <td>OpenStreetMap Foundation (Royaume-Uni)</td>
+          <td>Afficher la carte interactive localisant les lieux d'aide à Charleroi.</td>
+          <td>Votre adresse IP, le type de navigateur et les tuiles demandées.</td>
+          <td>Intérêt légitime (fournir une carte lisible, service essentiel de la page).</td>
+        </tr>
+        <tr>
+          <td>Polices d'écriture (page d'attente <em>/</em>)</td>
+          <td>Google LLC (Google Fonts, États-Unis)</td>
+          <td>Afficher les typographies Fraunces et Inter sur la page d'accueil provisoire.</td>
+          <td>Votre adresse IP.</td>
+          <td>En cours de retrait : les mêmes polices sont servies en interne par le reste du site.</td>
+        </tr>
+        <tr>
+          <td>Images optimisées</td>
+          <td>Supabase (Dublin, Irlande — UE)</td>
+          <td>Diffuser les photos et illustrations de l'ASBL.</td>
+          <td>Votre adresse IP et la ressource demandée.</td>
+          <td>Intérêt légitime (diffusion technique du contenu).</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Aucune de ces ressources ne dépose de cookie publicitaire. Les serveurs peuvent conserver des journaux techniques à des fins de sécurité, conformément à leurs politiques respectives.
+    </p>
+
+    <h2>Si cela change</h2>
+    <p>
+      Si l'ASBL décide un jour d'ajouter un outil de mesure d'audience, une vidéo intégrée, une carte interactive supplémentaire ou tout autre service déposant des traceurs non essentiels, cette politique sera mise à jour <strong>avant</strong> le déploiement et un bandeau de consentement sera affiché, offrant un choix clair entre « Accepter », « Refuser » et « Personnaliser », sans que le refus bloque l'accès au site.
+    </p>
+
+    <h2>Questions</h2>
+    <p>
+      Pour toute question sur cette politique : <a href="mailto:contact@asblcommecheznous.be">contact@asblcommecheznous.be</a>.
+    </p>
+
+    <p class="legal-date">Dernière mise à jour : décembre 2026.</p>
+  </div></section>
+</Base>
+
+<style>
+  .texte-legal{max-width:860px}
+  .texte-legal h2{font-family:var(--font-titre);font-weight:600;font-size:24px;line-height:1.2;margin:38px 0 10px;font-variation-settings:var(--reglage-titre)}
+  .texte-legal p{margin:0 0 12px;line-height:1.65}
+  .texte-legal a{text-decoration:underline;text-underline-offset:3px}
+  .texte-legal code{background:rgba(11,32,63,.06);padding:1px 6px;border-radius:3px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:14px}
+  .texte-legal table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px}
+  .texte-legal th,.texte-legal td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--filet);vertical-align:top}
+  .texte-legal th{font-weight:600;background:rgba(11,32,63,.04)}
+  .texte-legal td:first-child{white-space:nowrap}
+  @media (max-width:640px){.texte-legal td:first-child{white-space:normal}}
+  .legal-date{margin-top:36px;color:rgba(11,32,63,.6);font-size:14px;font-style:italic}
+</style>

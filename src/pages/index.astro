@@ -15,14 +15,15 @@
 <link rel="icon" href="/maintenance/logo.svg" type="image/svg+xml" />
 <meta property="og:title" content="Comme Chez Nous — notre site fait peau neuve" />
 <meta property="og:description" content="Mêmes équipes, mêmes coordonnées. Nous restons joignables à Charleroi." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<!-- Polices système en fallback propre (pas de Google Fonts : RGPD, pas d'IP envoyée à Google).
+     Le reste du site utilise Fraunces/Inter en auto-hébergement (@fontsource), cette page d'attente
+     se contente des familles système du visiteur. -->
 <style>
   :root{
     --rouge:#D4705C; --bleu:#5B8DB1; --jaune:#F9C74F; --vert:#94B88D; --mauve:#9A80B9;
     --encre:#0B203F; --fond:#FBF7F2; --filet:rgba(11,32,63,.16);
-    --titre:'Fraunces',Georgia,serif; --texte:'Inter',system-ui,sans-serif;
+    --titre:Georgia,'Times New Roman',serif;
+    --texte:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--fond);color:var(--encre);font-family:var(--texte);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
