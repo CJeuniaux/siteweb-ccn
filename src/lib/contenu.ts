@@ -78,6 +78,12 @@ const OVERRIDES_FORMCHAMPS: Record<string, Partial<Ligne>> = {
 const AJOUT_FORMCHAMPS: Ligne[] = [
   { id: 'f-co-prenom', formulaire: 'contact', nom: 'given-name', libelle: 'Prénom', type: 'texte', choix: [], obligatoire: true, aide: '', ordre: 2, publie: true },
 ];
+// Articles existants auxquels on ajoute (ou corrige) une photo d'illustration.
+const OVERRIDES_ARTICLES: Record<string, Partial<Ligne>> = {
+  'a-redessine':    { image: '/img/claptis-facade.webp',         image_alt: 'La façade de Comme Chez Nous — chantier immobilier' },
+  'a-naufrages':    { image: '/img/claptis-mains-casserole.webp', image_alt: 'Des mains en cuisine collective — approche humaine' },
+  'a-deconstruction': { image: '/img/claptis-cour.webp',         image_alt: 'La cour intérieure de Comme Chez Nous' },
+};
 
 async function charger(table: string): Promise<Ligne[]> {
   let lignes: Ligne[];
@@ -101,6 +107,9 @@ async function charger(table: string): Promise<Ligne[]> {
     lignes = lignes.map((l) => OVERRIDES_FORMCHAMPS[l.id] ? { ...l, ...OVERRIDES_FORMCHAMPS[l.id] } : l);
     const existants = new Set(lignes.map((l) => l.id));
     lignes = [...lignes, ...AJOUT_FORMCHAMPS.filter((l) => !existants.has(l.id))];
+  }
+  if (table === 'articles') {
+    lignes = lignes.map((l) => OVERRIDES_ARTICLES[l.id] ? { ...l, ...OVERRIDES_ARTICLES[l.id] } : l);
   }
   if (ADDITIONS[table]) {
     const existants = new Set(lignes.map((l) => l.id));
@@ -182,14 +191,16 @@ const OVERRIDES_MEDIAS: Record<string, { src: string; alt: string; largeur?: num
 export async function image(ref?: string | null): Promise<Image | null> {
   if (!ref) return null;
   // Override tactique : certaines fiches CMS sont remplacées par des photos locales.
+  // Les .webp sont des photos normales (type 'photo') et n'ont donc PAS le fondu des bords (.img-provisoire)
+  // appliqué aux « composite » — on garde le même traitement net qu'un vieil article type Territoire Zéro.
   const over = OVERRIDES_MEDIAS[ref];
   if (over) {
-    const type = /\.png$/i.test(over.src) ? 'detoure' : 'composite';
+    const type = /\.png$/i.test(over.src) ? 'detoure' : 'photo';
     return { src: over.src, alt: over.alt, type, largeur: over.largeur, hauteur: over.hauteur, srcOriginal: type === 'detoure' ? over.src : undefined };
   }
   if (ref.startsWith('/') || /^https?:\/\//.test(ref)) {
     // Un chemin direct vers une image : on infère le type depuis l'extension.
-    const type = /\.png$/i.test(ref) ? 'detoure' : undefined;
+    const type = /\.png$/i.test(ref) ? 'detoure' : 'photo';
     return { src: ref, alt: '', type, srcOriginal: type === 'detoure' ? ref : undefined };
   }
   resolues ??= toutesLesImages();
