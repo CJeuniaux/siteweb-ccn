@@ -493,7 +493,13 @@ const coord = (l: any): { valeur: string; lien: string } => {
             {c.encart_texte && <p>{c.encart_texte}</p>}
             {c.encart_lignes?.length > 0 && (
               <dl class="coordonnees">
-                {c.encart_lignes.map((l: any) => { const v = coord(l); return v.valeur && <><dt>{l.libelle}</dt><dd>{v.lien ? <a href={v.lien}>{v.valeur}</a> : v.valeur}</dd></>; })}
+                {c.encart_lignes.map((l: any) => {
+                  const v = coord(l);
+                  if (!v.valeur) return null;
+                  const parts = String(v.valeur).split(/\s·\s/);
+                  const contenu = parts.flatMap((p, i) => i === 0 ? [p] : [<br />, p]);
+                  return <><dt>{l.libelle}</dt><dd>{v.lien ? <a href={v.lien}>{contenu}</a> : contenu}</dd></>;
+                })}
               </dl>
             )}
             {c.encart_boutons?.length > 0 && <div class="cta-bloc">{c.encart_boutons.map((b: any) => <a class={btnClasse(b.style)} href={b.lien}>{b.libelle}</a>)}</div>}

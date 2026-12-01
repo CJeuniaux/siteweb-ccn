@@ -156,6 +156,12 @@ button{font-family:inherit}
 .formulaire p{margin:0}
 .formulaire fieldset{border:0;margin:0;padding:0}
 .formulaire fieldset.champs{display:grid;gap:18px;min-width:0}
+/* Formulaire de contact : 2 colonnes pour Nom+Prénom (lignes 1-2) et E-mail+Téléphone (lignes 3-4) ; message, piège et bouton passent en pleine largeur. */
+form[data-formulaire="contact"] fieldset.champs{grid-template-columns:1fr 1fr;column-gap:16px;row-gap:14px}
+form[data-formulaire="contact"] fieldset.champs>.champ:nth-of-type(n+5),
+form[data-formulaire="contact"] fieldset.champs>.piege,
+form[data-formulaire="contact"] fieldset.champs>button{grid-column:1/-1}
+@media (max-width:640px){form[data-formulaire="contact"] fieldset.champs{grid-template-columns:1fr}}
 .formulaire fieldset.champs:disabled{opacity:.55}
 .formulaire fieldset.champs:disabled .btn{cursor:not-allowed}
 .champ{display:grid;gap:6px}

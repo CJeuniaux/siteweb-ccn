@@ -55,7 +55,29 @@ const OVERRIDES_SECTION_CONTENU: Record<string, Record<string, any>> = {
   'ct-5': { titre: 'Chez Toit en chiffres (2025)' },
   'pe-5': { titre: 'Parent’Elle en chiffres (2025)' },
   'tb-6': { titre: 'Toudi Boudji en chiffres (2025)' },
+  // Photos de hero distinctes par type de don (webp, pas de détourage, traitement NB uniforme).
+  'so-1': { image: '/img/claptis-mains-casserole.webp', image_alt: 'Des mains préparent un repas en cuisine collective' },
+  'do-1': { image: '/img/claptis-stetho.webp',          image_alt: 'Un stéthoscope à Comme Chez Nous' },
+  'dn-1': { image: '/img/claptis-chaussures.webp',      image_alt: 'Des chaussures alignées, don en nature' },
+  'be-1': { image: '/img/claptis-cour.webp',            image_alt: 'La cour intérieure de Comme Chez Nous' },
+  'pr-1': { image: '/img/claptis-facade.webp',          image_alt: 'La façade de Comme Chez Nous' },
+  // Horaires du formulaire contact : 3 lignes (Ouvert 7j/7 · 365 jours par an · Accueil inconditionnel).
+  'co-2': { encart_lignes: [
+    { libelle: 'Téléphone', valeur: '', lien: '', reglage: 'telephone' },
+    { libelle: 'E-mail',    valeur: '', lien: '', reglage: 'email' },
+    { libelle: 'Adresse',   valeur: '', lien: '', reglage: 'adresse' },
+    { libelle: 'Ouverture', valeur: 'Ouvert 7j/7 · 365 jours par an · Accueil inconditionnel', lien: '' },
+  ] },
 };
+const OVERRIDES_FORMCHAMPS: Record<string, Partial<Ligne>> = {
+  'f-co-nom':   { libelle: 'Nom',       ordre: 1 },
+  'f-co-email': { ordre: 3 },
+  'f-co-tel':   { ordre: 4 },
+  'f-co-msg':   { ordre: 5 },
+};
+const AJOUT_FORMCHAMPS: Ligne[] = [
+  { id: 'f-co-prenom', formulaire: 'contact', nom: 'given-name', libelle: 'Prénom', type: 'texte', choix: [], obligatoire: true, aide: '', ordre: 2, publie: true },
+];
 
 async function charger(table: string): Promise<Ligne[]> {
   let lignes: Ligne[];
@@ -74,6 +96,11 @@ async function charger(table: string): Promise<Ligne[]> {
     lignes = lignes.map((l) => OVERRIDES_SECTION_CONTENU[l.id]
       ? { ...l, contenu: { ...(l.contenu ?? {}), ...OVERRIDES_SECTION_CONTENU[l.id] } }
       : l);
+  }
+  if (table === 'formulaires_champs') {
+    lignes = lignes.map((l) => OVERRIDES_FORMCHAMPS[l.id] ? { ...l, ...OVERRIDES_FORMCHAMPS[l.id] } : l);
+    const existants = new Set(lignes.map((l) => l.id));
+    lignes = [...lignes, ...AJOUT_FORMCHAMPS.filter((l) => !existants.has(l.id))];
   }
   if (ADDITIONS[table]) {
     const existants = new Set(lignes.map((l) => l.id));
