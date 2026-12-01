@@ -1,0 +1,131 @@
+[
+  {
+    "id": "rap-asso-360",
+    "page": "/association",
+    "type": "texte",
+    "ordre": 50,
+    "publie": true,
+    "contenu": {
+      "sur": "Notre modèle — tiré du rapport 2024",
+      "titre": "Un accueilpagnement à 360°",
+      "paragraphes": [
+        "Le public sans-abri est spontanément associé à une demande de relogement. Pourtant, les problématiques rencontrées par ces personnes sont multiples. C'est pourquoi notre ASBL a mis en place différents axes d'intervention complémentaires, constituant un modèle d'accueilpagnement global à 360°.",
+        "L'originalité de notre approche réside dans la transversalité et la circulation fluide des personnes entre les différents services. Chaque situation est analysée de manière pluridisciplinaire, avec des passerelles permanentes entre les pôles, dans une logique d'ancrage local, de lien de confiance et de continuité du parcours."
+      ],
+      "sous_titre": "Une vision transversale et engagée",
+      "sous_texte": "Notre approche se fonde sur une compréhension globale de la personne, de son histoire et de son environnement. L'« accueilpagnement » place l'humain au cœur du processus, en misant sur la confiance, la co-construction des solutions et l'ancrage territorial. L'ensemble de nos actions s'inscrit dans une logique d'inclusion, de solidarité et de justice sociale, avec une attention particulière portée aux besoins spécifiques des femmes, des familles, des jeunes et des personnes sans titre de séjour."
+    }
+  },
+  {
+    "id": "rap-rebond-record",
+    "page": "/services/le-rebond",
+    "type": "texte",
+    "ordre": 50,
+    "publie": true,
+    "contenu": {
+      "sur": "Rapport d'activité 2024",
+      "titre": "Un nouveau record de fréquentation",
+      "paragraphes": [
+        "Le centre Le Rebond a connu un nouveau record de fréquentation en 2024, avec 1 750 personnes accueillies — soit une progression de 11,7 % par rapport à 2023. Ce chiffre marque une crise sociale profonde.",
+        "La majorité du public est masculine (85 %), avec une répartition d'âges équilibrée jusqu'à 55 ans. Les besoins primaires (restauration, hygiène, vêtements) restent fondamentaux, mais la démarche de soins a aussi connu une progression remarquable : plus de 3 150 démarches santé ont été réalisées, principalement via notre infirmière."
+      ],
+      "liste_style": "coches",
+      "liste": [
+        "Accueil des besoins primaires : repas, douches, toilettes, laverie — restaurer dignité et confiance.",
+        "Soins : plus de 3 150 démarches santé en 2024, des plaies aux maladies chroniques.",
+        "Démarches sociales : administratif, logement, santé, orientation — un soutien global.",
+        "Accompagnement personnalisé : un suivi attentif, attentif aussi aux attaches de chacun."
+      ],
+      "apres_liste": "L'accès au logement apparaît comme le principal défi : trouver une solution pérenne reste l'obstacle majeur pour la majorité des personnes en situation de grande précarité."
+    }
+  },
+  {
+    "id": "rap-rebond-tsr",
+    "page": "/services/le-rebond",
+    "type": "texte",
+    "ordre": 51,
+    "publie": true,
+    "contenu": {
+      "sur": "Travail social de rue",
+      "titre": "Aller vers celles et ceux qu'on ne voit pas",
+      "paragraphes": [
+        "En 2024, notre travail social de rue a permis de rencontrer 129 personnes différentes (40 femmes, 89 hommes) lors de 24 matinées. La majorité est en situation d'extrême précarité et d'errance, souvent peu ou pas connue des structures sociales classiques.",
+        "Certaines personnes ont été vues jusqu'à 8 fois, soulignant la nécessité d'un accompagnement de terrain régulier. Ces rencontres ont permis d'initier un accompagnement social, d'établir des liens de confiance, et de réaliser près de 17 000 démarches sociales — dans les domaines du logement, de la santé et des démarches administratives."
+      ]
+    }
+  },
+  {
+    "id": "rap-pe-2024",
+    "page": "/services/parent-elle",
+    "type": "texte",
+    "ordre": 50,
+    "publie": true,
+    "contenu": {
+      "sur": "Rapport d'activité 2024",
+      "titre": "Parent'Elle en 2024 : 230 femmes, 256 rendez-vous individuels",
+      "paragraphes": [
+        "Le programme Parent'Elle a accompagné en 2024 plus de 230 femmes — mères isolées, en hébergement précaire ou confrontées à des violences. L'objectif est de renforcer leur autonomie et leur rôle parental, tout en favorisant leur insertion sociale par des ateliers, des activités collectives et un accompagnement individualisé.",
+        "Les actions ont été renforcées par de nombreux partenariats avec des structures sociales, éducatives et de santé. Les familles ont participé à des sorties, des fêtes (Saint Nicolas, Halloween, Noël solidaire), et à des ateliers d'expression et de partage."
+      ],
+      "liste_style": "coches",
+      "liste": [
+        "256 rendez-vous individuels pour un suivi personnalisé.",
+        "175 douches offertes aux bénéficiaires.",
+        "34 accompagnements extérieurs — démarches et activités.",
+        "Plus de 100 ateliers collectifs, avec un public fidèle."
+      ],
+      "apres_liste": "Les difficultés persistent, notamment en raison du manque de places en crèche et de l'insuffisance d'espaces adaptés pour accueillir familles et enfants dans de bonnes conditions. L'engagement reste fort pour continuer à œuvrer à l'épanouissement des familles vulnérables."
+    }
+  },
+  {
+    "id": "rap-ct-learning",
+    "page": "/services/chez-toit",
+    "type": "texte",
+    "ordre": 50,
+    "publie": true,
+    "contenu": {
+      "sur": "Rapport d'activité 2024",
+      "titre": "L'accompagnement « learning by doing »",
+      "paragraphes": [
+        "En 2024, 1 750 personnes différentes ont été accueillies lors des permanences logement de l'ASBL. Ces permanences se déroulent 7 jours sur 7, avec des horaires variés selon les périodes, notamment en hiver. Deux permanences sont organisées chaque jour, nécessitant souvent la mobilisation de deux travailleurs pour répondre à la demande croissante.",
+        "Notre approche ne se limite pas à la simple information : elle accompagne les personnes dans l'identification de leurs besoins, la recherche de solutions adaptées (logement privé, social, hébergement d'urgence, logement communautaire) et la réalisation des démarches administratives.",
+        "La démarche débute par la clarification des attentes du bénéficiaire, suivie d'un état des lieux de ses ressources et de ses connaissances en matière de logement. Ensuite, un accompagnement individualisé permet d'apprendre à rechercher des annonces, constituer les dossiers, et gérer la dimension administrative et budgétaire."
+      ],
+      "sous_titre": "Learning by doing",
+      "sous_texte": "Ces actions sont centrées sur le « learning by doing », avec une grande importance accordée à l'approche individualisée, adaptée à la situation spécifique de chaque personne."
+    }
+  },
+  {
+    "id": "rap-sante-agrement",
+    "page": "/services/promotion-sante",
+    "type": "texte",
+    "ordre": 50,
+    "publie": true,
+    "contenu": {
+      "sur": "Rapport d'activité 2024",
+      "titre": "16 ans d'attente, puis l'agrément",
+      "paragraphes": [
+        "Agréée depuis 2023 en tant qu'opérateur de Promotion de la Santé, notre ASBL contribue désormais activement aux objectifs du Plan wallon de Promotion de la Santé et de Prévention (WAPPS). Cette reconnaissance officielle était attendue depuis la création de notre Programme de Recherche et Action en Promotion de la Santé (RAPS), il y a 16 ans.",
+        "Grâce à l'agrément, nous avons stabilisé un second poste à temps plein avec une chargée de projet en promotion de la santé, et engagé une nouvelle responsable pour Parent'Elle afin d'en redéployer les activités dans une logique de prévention dès la petite enfance."
+      ],
+      "sous_titre": "Un plan de prévention global",
+      "sous_texte": "Notre plan s'appuie sur les déterminants sociaux de la santé : l'alimentation saine, l'hygiène, le logement, l'activité physique. Cette approche permet d'agir en amont des problématiques, dans une logique de santé communautaire et d'empowerment des personnes en situation de grande précarité."
+    }
+  },
+  {
+    "id": "rap-sante-recherche",
+    "page": "/services/promotion-sante",
+    "type": "texte",
+    "ordre": 51,
+    "publie": true,
+    "contenu": {
+      "sur": "Recherche-action",
+      "titre": "La santé dans toutes les politiques",
+      "paragraphes": [
+        "Depuis 2006, Comme Chez Nous mène avec la Fédération des Maisons Médicales une recherche-action intitulée « Développement d'une recherche-action en promotion de la santé à destination des personnes sans chez-soi ». Cette initiative explore comment la promotion de la santé peut s'intégrer dans les pratiques d'accueil à bas seuil, dans une approche communautaire et participative.",
+        "La recherche s'articule autour de plusieurs axes : recueillir les représentations et les expériences des personnes en situation de sans-abrisme sur la santé et ses déterminants ; identifier les leviers favorisant l'empowerment, l'accessibilité aux soins et la participation active des personnes ; co-construire des pistes d'action concrètes pour améliorer la prise en compte de la santé dans les dispositifs existants.",
+        "Un comité de pilotage interdisciplinaire — travailleurs sociaux, chercheurs, personnes en situation de précarité — suit l'évolution du projet. Les premiers résultats montrent l'importance d'une approche globale, centrée sur les besoins exprimés, la sécurité, la continuité des relations et l'accès à l'information."
+      ]
+    }
+  }
+]

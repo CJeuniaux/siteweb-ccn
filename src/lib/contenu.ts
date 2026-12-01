@@ -14,10 +14,12 @@ const supabase = url && cle ? createClient(url, cle) : null;
 
 const initiales = import.meta.glob('../../donnees/initiales/*.json', { eager: true, import: 'default' }) as Record<string, Ligne[]>;
 
-// Articles additionnels tirés du rapport d'activité 2024 (en attendant leur import dans Supabase).
+// Contenus additionnels tirés du rapport d'activité 2024 (en attendant leur import dans Supabase).
 import articlesRapport2024 from '../data/articles-rapport-2024.json';
+import sectionsRapport2024 from '../data/sections-rapport-2024.json';
 const ADDITIONS: Record<string, Ligne[]> = {
   articles: articlesRapport2024 as Ligne[],
+  sections: sectionsRapport2024 as Ligne[],
 };
 
 const cache = new Map<string, Promise<Ligne[]>>();
