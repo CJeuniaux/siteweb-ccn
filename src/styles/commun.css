@@ -584,8 +584,12 @@ footer h2{font:600 12.5px/1.2 var(--font-texte);letter-spacing:.16em;text-transf
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 footer .slogan{font:600 26px/1.1 var(--font-titre);margin:20px 0 24px;max-width:300px;font-variation-settings:var(--reglage-titre)}
 footer .btn.plein{background:#fff;color:var(--encre);border-color:#fff}
-footer .bas{border-top:1px solid rgba(255,255,255,.2);margin-top:40px;padding-top:18px;font-size:13.5px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+footer .bas{border-top:1px solid rgba(255,255,255,.2);margin-top:40px;padding-top:18px;font-size:13.5px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer .bas p{margin:0;opacity:.75}
+footer .bas .legal{display:flex;align-items:center;gap:10px;flex-wrap:wrap;opacity:.85}
+footer .bas .legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+footer .bas .legal a:hover{opacity:1}
+footer .bas .legal span{opacity:.5}
 /* Signature Nomad Impact : bande noire tout en bas de chaque page */
 /* Crédit Nomad Impact : pastille rebondie posée sur un fond bleu marine, avec une lueur douce pour attirer le regard */
 .realise-par-zone{background:var(--encre);padding:30px 24px 44px;display:flex;justify-content:center}
