@@ -91,6 +91,13 @@ const AJOUT_FORMCHAMPS: Ligne[] = [
 const OVERRIDES_LIEUX: Record<string, Partial<Ligne>> = {
   'l-toudi': { publie: false },
 };
+// Numéros utiles : le DUS affiché doit être la ligne du CPAS 071 32 12 12 (retour Alexandra 07/12).
+// n-aide-dus2 était un doublon avec le bon numéro — dépublié pour éviter la redondance.
+const OVERRIDES_NUMEROS: Record<string, Partial<Ligne>> = {
+  'n-dus':       { numero: '071 32 12 12', tel: '+3271321212' },
+  'n-aide-dus':  { numero: '071 32 12 12', tel: '071321212' },
+  'n-aide-dus2': { publie: false },
+};
 // Articles existants auxquels on ajoute (ou corrige) une photo d'illustration.
 const OVERRIDES_ARTICLES: Record<string, Partial<Ligne>> = {
   'a-redessine':    { image: '/img/claptis-facade.webp',         image_alt: 'La façade de Comme Chez Nous — chantier immobilier' },
@@ -126,6 +133,9 @@ async function charger(table: string): Promise<Ligne[]> {
   }
   if (table === 'lieux_aide') {
     lignes = lignes.map((l) => OVERRIDES_LIEUX[l.id] ? { ...l, ...OVERRIDES_LIEUX[l.id] } : l);
+  }
+  if (table === 'numeros_utiles') {
+    lignes = lignes.map((l) => OVERRIDES_NUMEROS[l.id] ? { ...l, ...OVERRIDES_NUMEROS[l.id] } : l);
   }
   if (ADDITIONS[table]) {
     const existants = new Set(lignes.map((l) => l.id));
