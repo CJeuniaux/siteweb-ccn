@@ -86,6 +86,11 @@ const OVERRIDES_FORMCHAMPS: Record<string, Partial<Ligne>> = {
 const AJOUT_FORMCHAMPS: Ligne[] = [
   { id: 'f-co-prenom', formulaire: 'contact', nom: 'given-name', libelle: 'Prénom', type: 'texte', choix: [], obligatoire: true, aide: '', ordre: 2, publie: true },
 ];
+// Lieux d'aide : corrections de la carte /aide (retour Alexandra 07/12).
+// « Travail de rue » attribué à Toudi Boudji est faux → l-toudi dépublié.
+const OVERRIDES_LIEUX: Record<string, Partial<Ligne>> = {
+  'l-toudi': { publie: false },
+};
 // Articles existants auxquels on ajoute (ou corrige) une photo d'illustration.
 const OVERRIDES_ARTICLES: Record<string, Partial<Ligne>> = {
   'a-redessine':    { image: '/img/claptis-facade.webp',         image_alt: 'La façade de Comme Chez Nous — chantier immobilier' },
@@ -118,6 +123,9 @@ async function charger(table: string): Promise<Ligne[]> {
   }
   if (table === 'articles') {
     lignes = lignes.map((l) => OVERRIDES_ARTICLES[l.id] ? { ...l, ...OVERRIDES_ARTICLES[l.id] } : l);
+  }
+  if (table === 'lieux_aide') {
+    lignes = lignes.map((l) => OVERRIDES_LIEUX[l.id] ? { ...l, ...OVERRIDES_LIEUX[l.id] } : l);
   }
   if (ADDITIONS[table]) {
     const existants = new Set(lignes.map((l) => l.id));
