@@ -68,6 +68,14 @@ const OVERRIDES_SECTION_CONTENU: Record<string, Record<string, any>> = {
     { libelle: 'Adresse',   valeur: '', lien: '', reglage: 'adresse' },
     { libelle: 'Ouverture', valeur: 'Ouvert 7j/7 · 365 jours par an · Accueil inconditionnel', lien: '' },
   ] },
+  // Bénévolat : contact direct avec Muriel Stefano (retour Alexandra 07/12).
+  'be-5': {
+    encart_texte: 'Muriel Stefano · m.stefano@asblcommecheznous.be',
+    encart_boutons: [
+      { libelle: 'Écrire à Muriel', lien: 'mailto:m.stefano@asblcommecheznous.be', style: 'contour' },
+    ],
+    message_erreur: 'L’envoi n’a pas fonctionné. Vous pouvez réessayer ou nous écrire à m.stefano@asblcommecheznous.be.',
+  },
 };
 const OVERRIDES_FORMCHAMPS: Record<string, Partial<Ligne>> = {
   'f-co-nom':   { libelle: 'Nom',       ordre: 1 },
