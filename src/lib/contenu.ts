@@ -98,6 +98,12 @@ const OVERRIDES_NUMEROS: Record<string, Partial<Ligne>> = {
   'n-aide-dus':  { numero: '071 32 12 12', tel: '071321212' },
   'n-aide-dus2': { publie: false },
 };
+// Partenaires : ajout VFL + Loterie Nationale aux pouvoirs subsidiants (retour Alexandra 07/12).
+// Logos à fournir : tant qu'ils ne sont pas dans la médiathèque, le nom est affiché en texte.
+const AJOUT_PARTENAIRES: Ligne[] = [
+  { id: 'pa-vfl',     type: 'financeur', nom: 'VFL',              logo: '', site: '', ordre: 7, publie: true },
+  { id: 'pa-loterie', type: 'financeur', nom: 'Loterie Nationale', logo: '', site: '', ordre: 8, publie: true },
+];
 // Articles existants auxquels on ajoute (ou corrige) une photo d'illustration.
 const OVERRIDES_ARTICLES: Record<string, Partial<Ligne>> = {
   'a-redessine':    { image: '/img/claptis-facade.webp',         image_alt: 'La façade de Comme Chez Nous — chantier immobilier' },
@@ -136,6 +142,10 @@ async function charger(table: string): Promise<Ligne[]> {
   }
   if (table === 'numeros_utiles') {
     lignes = lignes.map((l) => OVERRIDES_NUMEROS[l.id] ? { ...l, ...OVERRIDES_NUMEROS[l.id] } : l);
+  }
+  if (table === 'partenaires') {
+    const existants = new Set(lignes.map((l) => l.id));
+    lignes = [...lignes, ...AJOUT_PARTENAIRES.filter((l) => !existants.has(l.id))];
   }
   if (ADDITIONS[table]) {
     const existants = new Set(lignes.map((l) => l.id));
